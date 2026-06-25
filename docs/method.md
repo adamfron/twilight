@@ -540,3 +540,11 @@ x_0 = x(H,\alpha) - H\,\frac{dx}{dz}.
 \]
 
 The signed distance from the station is \(x_0\): negative values point toward daylight and positive values point toward night. The absolute distance is \(|x_0|\). In the current spherical model, the exact limiting ground tangent angle at \(z=0\) is \(0^\circ\). Threshold curves are horizontal translations of the same model curve, so the local slope at a fixed altitude is independent of the threshold angle.
+
+## Incremental panel and tangent-analysis notes
+
+The dashboard now separates the vertical cross-section plot from the dedicated **Tangent Analysis Table** so the plot area is not compressed by numerical diagnostics. Tangent calculations are driven by selected threshold-height combinations from the **Tangent Selection** panel. By default, visible threshold profiles are evaluated at 90, 110, and 200 km, and additional height columns can be enabled as needed.
+
+For a selected profile point `P_H = (x(H, α), H)`, the tangent ground projection is reported as `x0 = x(H, α) - H * dx/dz`, equivalent to projecting the local tangent line to ground altitude. Signed ground distance follows the cross-section convention used by the plot: `x < 0` points toward daylight and `x > 0` points toward night. Absolute distance is the magnitude of the same projection.
+
+The Global Terminator Map and Sun–Earth–Shadow 3D panels are visualization modules. Their first versions are intended as approximate, modular views that prepare the codebase for richer GeoJSON-based global boundary rendering and future Three.js schematic geometry.
