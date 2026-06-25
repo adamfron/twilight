@@ -11,6 +11,7 @@ interface P {
   onCustomLat: (v:number)=>void;
   onCustomLon: (v:number)=>void;
   onCustomAltM: (v:number)=>void;
+  customWarnings?: string[];
   date: string;
   onDate: (v: string) => void;
   manualTime: string;
@@ -47,6 +48,7 @@ export function InputBar(p: P) {
         <input type='number' step='0.0001' value={p.customLon} onChange={e => p.onCustomLon(Number(e.target.value))} placeholder='Longitude' />
         <input type='number' step='1' value={p.customAltM} onChange={e => p.onCustomAltM(Number(e.target.value))} placeholder='Altitude [m]' />
       </>}
+      {p.customWarnings?.map(w => <span key={w} className='warningText'>{w}</span>)}
       <input type='date' value={p.date} onChange={e => p.onDate(e.target.value)} />
       {p.mode === 'manual' && <input type='time' step={60} value={p.manualTime} onChange={e => p.onManualTime(e.target.value)} />}
       <div className='segmented'>{modes.map(m => <button key={m.key} className={p.mode === m.key ? 'active' : ''} onClick={() => p.onMode(m.key)}>{m.label}</button>)}</div>

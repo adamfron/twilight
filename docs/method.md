@@ -522,3 +522,21 @@ This document describes the MVP geometric method. If the future version introduc
 The most important current interpretation rule is:
 
 > TWILIGHT presently visualizes local geometric solar-elevation threshold surfaces, not physical optical brightness or radiative transfer.
+
+## Tangent-analysis mode
+
+The equal-scale tangent-analysis mode uses linear horizontal distance and altitude axes so that, within the available panel area, one kilometre horizontally corresponds to one kilometre vertically. It is intended for interpreting local tangent directions, unlike the overview profile where altitude is log-like.
+
+For each visible threshold \(\alpha\) and selected analysis height \(H\), the profile point is
+
+\[
+P_H = (x(H,\alpha), H),
+\]
+
+with the same profile equation \(x(z,\alpha)=R(e_0+\delta(z)-\alpha)\). The tangent angle \(\theta(H)\) is computed from the local derivative \(dz/dx\), and the tangent line is projected to ground level as
+
+\[
+x_0 = x(H,\alpha) - H\,\frac{dx}{dz}.
+\]
+
+The signed distance from the station is \(x_0\): negative values point toward daylight and positive values point toward night. The absolute distance is \(|x_0|\). In the current spherical model, the exact limiting ground tangent angle at \(z=0\) is \(0^\circ\). Threshold curves are horizontal translations of the same model curve, so the local slope at a fixed altitude is independent of the threshold angle.
