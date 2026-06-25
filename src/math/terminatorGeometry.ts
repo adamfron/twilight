@@ -30,9 +30,10 @@ export function computeThresholdResult(eStationDeg:number,t:ThresholdDef):Thresh
 }
 
 const finiteOrNull = (v:number) => Number.isFinite(v) ? v : null;
-export function computeTangentAnalysis(eStationDeg:number, thresholds:ThresholdDef[], heightsKm:number[], visibleKeys?: string[], view?:{xMin:number;xMax:number;yMin:number;yMax:number}):TangentAnalysisResult[] {
+export function computeTangentAnalysis(eStationDeg:number, thresholds:ThresholdDef[], heightsKm:number[], visibleKeys?: string[], view?:{xMin:number;xMax:number;yMin:number;yMax:number}, activePairs?: Array<{thresholdKey:string;heightKm:number}>):TangentAnalysisResult[] {
   if (!thresholds.some(t => !visibleKeys || visibleKeys.includes(t.key))) return heightsKm.map(h => ({thresholdKey:'horizon',thresholdLabel:'No visible threshold',thresholdAngleDeg:0,thresholdColor:'#64748b',heightKm:h,profileXKm:null,tangentAngleDeg:null,tangentGroundProjectionKm:null,signedDistanceFromStationKm:null,absoluteDistanceFromStationKm:null,status:'no visible threshold profile'}));
-  return thresholds.filter(t => !visibleKeys || visibleKeys.includes(t.key)).flatMap(t => heightsKm.map(heightKm => {
+  const activeSet = activePairs ? new Set(activePairs.map(p => `${p.thresholdKey}:${p.heightKm}`)) : null;
+  return thresholds.filter(t => !visibleKeys || visibleKeys.includes(t.key)).flatMap(t => heightsKm.filter(h => !activeSet || activeSet.has(`${t.key}:${h}`)).map(heightKm => {
     if (heightKm < 0) return { thresholdKey:t.key, thresholdLabel:t.label, thresholdAngleDeg:t.angleDeg, thresholdColor:t.color, heightKm, profileXKm:null, tangentAngleDeg:null, tangentGroundProjectionKm:null, signedDistanceFromStationKm:null, absoluteDistanceFromStationKm:null, status:'height below valid range' };
     const profileXKm = xFromZAlpha(eStationDeg, heightKm, t.angleDeg);
     const tangentAngleDeg = tangentAngleDegAtHeight(heightKm);
