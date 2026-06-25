@@ -41,3 +41,4 @@ ul{margin:4px 0;padding-left:16px}.modalOverlay{position:fixed;inset:0;backgroun
 .timelineSplit svg{grid-column:1;grid-row:1 / span 2;min-height:180px}
 .timelineSplit table{grid-column:2}
 .timelineStack{display:grid;grid-template-rows:minmax(220px,1.2fr) auto auto;gap:6px}
+.analysisControls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:11px;margin-bottom:4px}.analysisControls button{height:24px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;font-size:11px}.analysisControls input{height:20px;max-width:72px;font-size:11px}.analysisControls label{white-space:nowrap;color:#334155}.crossBody{display:flex;flex-direction:column;gap:4px}.crossBody svg{min-height:0;flex:1}.note,.warningText{font-size:11px;color:#b45309}.warningText{font-weight:600}
